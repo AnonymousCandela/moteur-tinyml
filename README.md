@@ -1,6 +1,6 @@
 # TinyML résilient aux attaques sur les données de capteurs — moteur IoT simulé
 
-Projet CYB6053 (projet 4 – TinyML). Prototype **entièrement logiciel** :
+Projet CYB6053 (projet 4 – TinyML), UQO, automne 2026 — Durrice Lea Tahoc Wokam. Prototype **entièrement logiciel** :
 
 - Un moteur à courant continu simulé par ses équations physiques envoie des mesures signées (HMAC + compteur) par MQTT.
 - Un attaquant peut injecter, modifier, rejouer ou bruiter ces mesures.
@@ -60,12 +60,17 @@ python -m edge.qemu_bridge --image firmware/build/qemu_flash.bin --data data/dat
 Au démarrage, le micrologiciel vérifie le SHA-256 du modèle, charge TFLM et rejoue 5 fenêtres de référence. Ensuite, il classe les fenêtres reçues sur l'UART. `sdkconfig.qemu` remplace les noyaux SIMD par les noyaux C génériques et désactive l'accélérateur SHA, que QEMU n'émule pas.
 
 ## Validation sur données réelles (Paderborn)
-Télécharger `measures_v2.csv` depuis Kaggle (jeu « Electric Motor Temperature », wkirgsn), puis :
+Télécharger `measures_v2.csv` depuis Kaggle (jeu « Electric Motor Temperature », wkirgsn), le placer dans `data/`, puis :
 ```bash
-python -m experiments.paderborn --csv measures_v2.csv --out results/paderborn.json
+python -m experiments.paderborn --csv data/measures_v2.csv --out results/paderborn.json
 ```
 
-## Résultats vérifiés (11 nov. 2026, 5 graines, moyenne ± écart type)
+## Figures de l'article
+```bash
+python experiments/figures.py      # écrit figures/fig2_detection.png et figures/fig3_scenario.png
+```
+
+## Résultats vérifiés ( 5 graines, moyenne ± écart type)
 
 | Mesure | A (seuils) | B (TinyML INT8) | C (B protégé) |
 |---|---|---|---|
