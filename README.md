@@ -10,6 +10,7 @@ Also included: Streamlit dashboard, full MQTT chain, validation on real data (Pa
 
 Course project, CYB6053, Université du Québec en Outaouais, Fall 2026.
 
+
 Projet CYB6053 (projet 4 – TinyML), UQO, automne 2026 — Durrice Lea Tahoc Wokam. Prototype **entièrement logiciel** :
 
 - Un moteur à courant continu simulé par ses équations physiques envoie des mesures signées (HMAC + compteur) par MQTT.
