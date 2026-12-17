@@ -11,6 +11,15 @@ Projet CYB6053 (projet 4 – TinyML), UQO, automne 2026 — Durrice Lea Tahoc Wo
 
 Le même modèle INT8 tourne dans un micrologiciel ESP32-S3 (TFLite Micro) sous l'émulateur QEMU, avec une parité vérifiée par rapport à Python.
 
+## English summary
+
+Software prototype of TinyML that stays reliable when sensor data is attacked. A physics-based simulated DC motor sends HMAC-signed measurements over MQTT; an attacker can inject, modify, replay or add noise to them. An edge node diagnoses the motor with three configurations: (A) classic thresholds, (B) an INT8 neural network, (C) B protected by an integrity layer (HMAC + anti-replay counter) and a physical-consistency check.
+
+Results (5 seeds): C detects 95.6 % of attacks and mistakes only 0.1 % of real faults for attacks, while B alone is fooled in about half of attacked decisions.
+Embedded: the same INT8 model (7.5 KB, 1.3 KB tensor arena) runs in ESP32-S3 firmware with TensorFlow Lite Micro under QEMU, matching Python on 999 of 1,000 test windows.
+Also included: Streamlit dashboard, full MQTT chain, validation on real data (Paderborn motor dataset).
+
+Course project, CYB6053, Université du Québec en Outaouais, Fall 2026.
 ```
 sim/          motor.py (physique), attacks.py, protocol.py (HMAC), generate.py (jeu de données), scenario.py
 edge/         windows.py, model.py (A, B, INT8, export C), protection.py (couche 2), engine.py (flux), qemu_bridge.py
