@@ -22,6 +22,32 @@ Projet CYB6053 (projet 4 – TinyML), UQO, automne 2026 — Durrice Lea Tahoc Wo
 
 Le même modèle INT8 tourne dans un micrologiciel ESP32-S3 (TFLite Micro) sous l'émulateur QEMU, avec une parité vérifiée par rapport à Python.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph CAPT["Capteurs (sim/, iot/)"]
+        M["Moteur CC simulé<br/>équations physiques"] --> S["Nœud capteurs<br/>signature HMAC + compteur"]
+    end
+    S -- MQTT --> ATK["Attaquant<br/>injection · modification<br/>rejeu · bruit"]
+    ATK -- MQTT --> EDGE
+    subgraph EDGE["Nœud Edge (edge/)"]
+        A["A · Seuils classiques"]
+        B["B · Réseau de neurones INT8"]
+        C["C · Intégrité HMAC + anti-rejeu<br/>+ cohérence physique, puis B"]
+    end
+    EDGE --> D["Tableau de bord<br/>Streamlit"]
+    B -. même modèle .-> FW["ESP32-S3 · TFLite Micro<br/>sous QEMU"]
+```
+
+## Résultats en images
+
+![Détection des attaques selon la configuration](figures/fig2_detection.png)
+
+![Exemple de scénario : panne et attaque](figures/fig3_scenario.png)
+
+![Tableau de bord Streamlit : P1 Surchauffe + C3 Température figée](figures/dashboard.png)
+
 
 ```
 sim/          motor.py (physique), attacks.py, protocol.py (HMAC), generate.py (jeu de données), scenario.py
